@@ -1,0 +1,19 @@
+{% for intf in inside_interfaces %}
+interface {{ intf }}
+ ip nat inside
+{% endfor %}
+{% for intf in outside_interfaces %}
+interface {{ intf }}
+ ip nat outside
+{% endfor %}
+{% if nat_acl is defined %}
+{% for subnet in nat_acl.subnets %}
+access-list {{ nat_acl.number }} permit {{ subnet }}
+{% endfor %}
+ip nat inside source list {{ nat_acl.number }} interface {{ overload_interface }} overload
+{% endif %}
+{% if static_nat is defined %}
+{% for rule in static_nat %}
+ip nat inside source static {{ rule.inside_ip }} {{ rule.outside_ip }}
+{% endfor %}
+{% endif %}

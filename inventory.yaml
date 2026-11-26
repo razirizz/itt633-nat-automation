@@ -1,0 +1,44 @@
+---
+routers:
+  - hostname: "R-HQ"
+    ip: "10.10.10.11"
+    device_type: "cisco_ios"
+    inside_interfaces:
+      - "GigabitEthernet0/0"
+      - "GigabitEthernet0/1"
+    outside_interfaces:
+      - "GigabitEthernet0/2"
+    nat_acl:
+      number: 10
+      subnets:
+        - "192.168.10.0 0.0.0.255"
+    overload_interface: "GigabitEthernet0/2"
+    static_nat:
+      - inside_ip: "192.168.20.10"
+        outside_ip: "203.0.113.3"
+
+  - hostname: "R-BR1"
+    ip: "10.10.10.12"
+    device_type: "cisco_ios"
+    inside_interfaces:
+      - "GigabitEthernet0/0"
+    outside_interfaces:
+      - "GigabitEthernet0/1"
+    nat_acl:
+      number: 10
+      subnets:
+        - "192.168.30.0 0.0.0.255"
+    overload_interface: "GigabitEthernet0/1"
+
+  - hostname: "R-BR2"
+    ip: "10.10.10.13"
+    device_type: "cisco_ios"
+    inside_interfaces:
+      - "GigabitEthernet0/0"
+    outside_interfaces:
+      - "GigabitEthernet0/1"
+    nat_acl:
+      number: 10
+      subnets:
+        - "192.168.40.0 0.0.0.255"
+    overload_interface: "GigabitEthernet0/1"
